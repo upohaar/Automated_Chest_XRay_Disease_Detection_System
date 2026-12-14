@@ -1,4 +1,3 @@
-
 import urllib.request
 from urllib.parse import urljoin, urlparse
 from html.parser import HTMLParser
@@ -24,13 +23,10 @@ DOC_DIR = PROJECT_DIR / "data" / "raw" / "Shenzhen" / "documentation"
 
 for folder in [IMAGE_DIR, READING_DIR, DOC_DIR]:
     folder.mkdir(parents=True, exist_ok=True)
-
-
 class LinkParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links = []
-
     def handle_starttag(self, tag, attrs):
         if tag == "a":
             for key, value in attrs:
@@ -138,7 +134,5 @@ def main():
     print(f"Failed files: {len(image_failed) + len(reading_failed) + len(doc_failed)}")
 
     print("\nDownload process finished.")
-
-
 if __name__ == "__main__":
     main()
