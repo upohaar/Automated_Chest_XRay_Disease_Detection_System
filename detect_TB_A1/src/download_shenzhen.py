@@ -33,7 +33,6 @@ class LinkParser(HTMLParser):
                 if key == "href":
                     self.links.append(value)
 
-
 def get_files(folder_url, extension):
     request = urllib.request.Request(
         folder_url,
@@ -52,14 +51,12 @@ def get_files(folder_url, extension):
         if link.lower().endswith(extension)
     ]
 
-
 def download_files(urls, destination):
     total = len(urls)
     successful = 0
     failed = []
 
     print(f"\nFound {total} files.")
-
     for index, url in enumerate(urls, start=1):
         filename = Path(urlparse(url).path).name
         filepath = destination / filename
