@@ -12,14 +12,11 @@ BASE_URL = (
 )
 IMAGE_URL = BASE_URL + "CXR_png/"
 READING_URL = BASE_URL + "ClinicalReadings/"
-
 # Project folders
 PROJECT_DIR = Path(__file__).resolve().parents[1]
-
 IMAGE_DIR = PROJECT_DIR / "data" / "raw" / "Shenzhen" / "images"
 READING_DIR = PROJECT_DIR / "data" / "raw" / "Shenzhen" / "clinical_readings"
 DOC_DIR = PROJECT_DIR / "data" / "raw" / "Shenzhen" / "documentation"
-
 for folder in [IMAGE_DIR, READING_DIR, DOC_DIR]:
     folder.mkdir(parents=True, exist_ok=True)
 class LinkParser(HTMLParser):
@@ -40,7 +37,6 @@ def get_files(folder_url, extension):
         html = response.read().decode("utf-8", errors="ignore")
     parser = LinkParser()
     parser.feed(html)
-
     return [
         urljoin(folder_url, link)
         for link in parser.links
@@ -50,23 +46,19 @@ def download_files(urls, destination):
     total = len(urls)
     successful = 0
     failed = []
-
     print(f"\nFound {total} files.")
     for index, url in enumerate(urls, start=1):
         filename = Path(urlparse(url).path).name
         filepath = destination / filename
-
         if filepath.exists() and filepath.stat().st_size > 0:
             successful += 1
             continue
-
         for attempt in range(3):
             try:
                 request = urllib.request.Request(
                     url,
                     headers={"User-Agent": "Mozilla/5.0"}
                 )
-
                 with urllib.request.urlopen(
                     request, timeout=90
                 ) as response:
@@ -77,23 +69,19 @@ def download_files(urls, destination):
 
                 successful += 1
                 break
-
             except Exception as error:
                 if attempt == 2:
                     failed.append(filename)
                     print(f"\nFailed: {filename} - {error}")
                 else:
                     time.sleep(3)
-
         if index % 20 == 0 or index == total:
             print(
                 f"Progress: {index}/{total} | "
                 f"Successful: {successful} | "
                 f"Failed: {len(failed)}"
             )
-
     return successful, failed
-
 def main():
     print("Starting Shenzhen Dataset Download...")
 
@@ -102,28 +90,23 @@ def main():
     image_success, image_failed = download_files(
         image_files, IMAGE_DIR
     )
-
     print("\nDownloading clinical readings...")
     reading_files = get_files(READING_URL, ".txt")
     reading_success, reading_failed = download_files(
         reading_files, READING_DIR
     )
-
     print("\nDownloading documentation...")
     documentation_files = [
         BASE_URL + "NLM-ChinaCXRSet-ReadMe.docx"
     ]
-
     doc_success, doc_failed = download_files(
         documentation_files, DOC_DIR
     )
-
     print("\n========== DOWNLOAD SUMMARY ==========")
     print(f"Images: {image_success}/{len(image_files)}")
     print(f"Clinical readings: {reading_success}/{len(reading_files)}")
     print(f"Documentation: {doc_success}/1")
     print(f"Failed files: {len(image_failed) + len(reading_failed) + len(doc_failed)}")
-
     print("\nDownload process finished.")
 if __name__ == "__main__":
     main()
