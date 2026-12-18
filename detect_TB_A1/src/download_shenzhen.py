@@ -10,7 +10,6 @@ BASE_URL = (
     "Tuberculosis-Chest-X-ray-Datasets/"
     "Shenzhen-Hospital-CXR-Set/"
 )
-
 IMAGE_URL = BASE_URL + "CXR_png/"
 READING_URL = BASE_URL + "ClinicalReadings/"
 
@@ -50,7 +49,6 @@ def get_files(folder_url, extension):
         for link in parser.links
         if link.lower().endswith(extension)
     ]
-
 def download_files(urls, destination):
     total = len(urls)
     successful = 0
