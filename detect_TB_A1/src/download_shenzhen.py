@@ -3,7 +3,6 @@ from urllib.parse import urljoin, urlparse
 from html.parser import HTMLParser
 from pathlib import Path
 import time
-
 # Official NLM dataset URLs
 BASE_URL = (
     "https://data.lhncbc.nlm.nih.gov/public/"
