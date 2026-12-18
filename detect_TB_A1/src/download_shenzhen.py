@@ -31,16 +31,13 @@ class LinkParser(HTMLParser):
             for key, value in attrs:
                 if key == "href":
                     self.links.append(value)
-
 def get_files(folder_url, extension):
     request = urllib.request.Request(
         folder_url,
         headers={"User-Agent": "Mozilla/5.0"}
     )
-
     with urllib.request.urlopen(request, timeout=60) as response:
         html = response.read().decode("utf-8", errors="ignore")
-
     parser = LinkParser()
     parser.feed(html)
 
@@ -96,7 +93,6 @@ def download_files(urls, destination):
             )
 
     return successful, failed
-
 
 def main():
     print("Starting Shenzhen Dataset Download...")
